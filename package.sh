@@ -3,7 +3,7 @@
 # Usage: RUSTC=/path/to/rustc bash package.sh
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
-VERSION=0.1.0
+VERSION=0.2.0
 NAME="TinyBrowser-$VERSION-linux-x86_64"
 MAX_GLIBC=2.34
 
@@ -26,7 +26,7 @@ if [ "$(printf '%s\n' "$newest" "$MAX_GLIBC" | sort -V | tail -1)" != "$MAX_GLIB
   echo "The app needs glibc $newest, but the limit is $MAX_GLIBC." >&2
   exit 1
 fi
-if grep -qE 'curl_[a-z_]+@' <<<"$symbols" || readelf -V tinybrowser | grep -q 'GLIBC_ABI_'; then
+if readelf -V tinybrowser | grep -q 'GLIBC_ABI_'; then
   echo "The app depends on labels that some Linux systems don't have." >&2
   exit 1
 fi

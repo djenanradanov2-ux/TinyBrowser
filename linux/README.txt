@@ -1,9 +1,9 @@
-TinyBrowser 0.1.0 for Linux (x86_64)
+TinyBrowser 0.2.0 for Linux (x86_64)
 
-A small web browser with its own engine, written in Rust.
+A small web browser that uses your system's Qt WebEngine, which is based on Chromium.
 
 INSTALL
-  Open a terminal in this folder and run:
+  Extract the download, open a terminal in this folder and run:
     sh install.sh
   Don't use sudo. TinyBrowser is installed only for you, in ~/.local.
 
@@ -14,14 +14,14 @@ REMOVE
     sh install.sh --uninstall
 
 NEEDS
-  glibc 2.34 or newer (Ubuntu 22.04, Debian 12 and Fedora 35 or newer), SDL2, FreeType,
-  libcurl, fontconfig and a font. The installer tells you if something is missing.
+  glibc 2.34 or newer and Qt 6 WebEngine. It has only been tested with Qt 6.12 on CachyOS.
+  The installer checks that it works and lists the packages you may need.
 
 GOOD TO KNOW
-  This is an early version. It has no JavaScript, images, forms, logins, tabs or downloads,
-  and it doesn't update itself. Don't use it for passwords, banking or private accounts.
-  Searches are sent to DuckDuckGo. It doesn't save cookies, or your history after you close it.
+  Cookies, logins, history and cached files are cleared when you close the app. There are no
+  tabs, bookmarks or downloads, and some login pop-ups don't work. Searches go to DuckDuckGo.
+  Install your system's updates, because they include Chromium security fixes.
 
 LICENCES
   TinyBrowser uses the MIT licence (see LICENSE). The notices for Rust's standard library,
-  which is built into the app, are in RUST-LICENSES.html.
+  which is built into the app, are in RUST-LICENSES.html. Qt isn't included.

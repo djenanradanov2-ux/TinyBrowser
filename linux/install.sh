@@ -38,15 +38,17 @@ if [ "$(uname -s)-$(uname -m)" != "Linux-x86_64" ]; then
   exit 1
 fi
 
-# --offsets starts the app without opening a window, so it checks that its libraries load.
-if ! command -v fc-match >/dev/null 2>&1 || ! ./tinybrowser --offsets >/dev/null; then
+# --check loads the window without showing it, so it finds missing or incompatible parts.
+if ! QT_QPA_PLATFORM=offscreen ./tinybrowser --check; then
   cat >&2 <<'HELP'
 
-TinyBrowser can't start yet. It needs glibc 2.34 or newer and these packages:
-  Arch:           sudo pacman -S --needed sdl2-compat freetype2 curl fontconfig noto-fonts
-  Debian/Ubuntu:  sudo apt install libsdl2-2.0-0 libfreetype6 libcurl4 fontconfig fonts-noto-core
-                  (if libcurl4 isn't available, use libcurl4t64)
-  Fedora:         sudo dnf install SDL2 freetype libcurl fontconfig google-noto-sans-fonts
+TinyBrowser can't start yet. It needs glibc 2.34 or newer and Qt 6 WebEngine:
+  Arch:           sudo pacman -S --needed qt6-webengine
+  Debian/Ubuntu:  sudo apt install libqt6webenginequick6 qml6-module-qtwebengine \
+                    qml6-module-qtquick-controls qml6-module-qtquick-layouts \
+                    qml6-module-qtquick-templates qml6-module-qtquick-window
+  Fedora:         sudo dnf install qt6-qtwebengine
+If it still doesn't work, your version of Qt may be too old for this download.
 Install the packages for your system, then run this again. Nothing has been installed yet.
 HELP
   exit 1
@@ -62,7 +64,7 @@ cat > "$menu" <<DESKTOP
 [Desktop Entry]
 Type=Application
 Name=TinyBrowser
-Comment=A small web browser with its own engine
+Comment=A small web browser
 Exec="$exec_path"
 Icon=tinybrowser
 Terminal=false
