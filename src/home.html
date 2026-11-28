@@ -1,0 +1,37 @@
+<!doctype html>
+<title>TinyBrowser</title>
+<style>
+  html { background: #15161c }
+  body { max-width: 640px; margin: 70px auto; color: #e8e8f0 }
+  h1 { font-size: 44px; margin: 0; text-align: center }
+  .sub { color: #9a9cb0; text-align: center; margin: 8px 0 36px }
+  .box { background: #20222c; border: 1px solid #333646; padding: 6px 22px; margin: 16px 0 }
+  h2 { font-size: 18px; color: #8fb0ff }
+  a { color: #8fb0ff }
+  code { color: #ffd479 }
+  li { margin: 6px 0 }
+</style>
+<body>
+<h1>TinyBrowser</h1>
+<p class="sub">A small browser with its own engine, written in Rust</p>
+<div class="box">
+  <h2>Try a simple site</h2>
+  <ul>
+    <li><a href="https://example.com/">example.com</a></li>
+    <li><a href="https://news.ycombinator.com/">Hacker News</a></li>
+    <li><a href="https://info.cern.ch/hypertext/WWW/TheProject.html">The first website</a></li>
+  </ul>
+</div>
+<div class="box">
+  <h2>Shortcuts</h2>
+  <ul>
+    <li><code>Ctrl+L</code> type an address or search</li>
+    <li><code>Alt+Left</code> and <code>Alt+Right</code> go back and forward</li>
+    <li><code>F5</code> or <code>Ctrl+R</code> reload, and <code>Esc</code> stop loading</li>
+  </ul>
+</div>
+<div class="box">
+  <h2>Good to know</h2>
+  <p>TinyBrowser doesn't run JavaScript, show images, send forms or save cookies, so it works
+  best on simple pages. Searches go to DuckDuckGo. Don't use it for private accounts.</p>
+</div>
